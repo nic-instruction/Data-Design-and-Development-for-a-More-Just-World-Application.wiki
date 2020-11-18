@@ -13,3 +13,11 @@ A couple of things to note:
    * Your virtual machine must have a static external IP address and be configured to enable IP forwarding before it is launched.  This is demonstrated in the video.
 
 
+## Configure Date & Time, Install Wget and Open VPN Packages
+
+Begin by gaining superpowers by becoming root
+```
+sudo su
+```
+
+
