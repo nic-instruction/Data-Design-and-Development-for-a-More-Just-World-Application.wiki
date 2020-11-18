@@ -55,6 +55,8 @@ mkdir /etc/openvpn/easy-rsa/keys
 ```
 ## Configure Easy RSA & Generate Certs, Keys, and Pems
 
+The items generated here will be used to ensure an encrypted client connection to your VPN server.
+
 First, we'll install `bind-utils` which will give us the command `nslookup` to find our domain name from our IP address.
 ```
 yum install bind-utils
@@ -65,7 +67,7 @@ Then, we're going to use the text editor `vim` to configure our Easy RSA `vars` 
 ```
  vim /etc/openvpn/easy-rsa/vars
 ``` 
-Scroll down to the bottom of the file (or if you're in vim escape mode, simply type :$ go get down there) until you see the exports of the `KEY_COUNTRY` and so on.  Reconfigure them to match the country your server is in.  For our example, we are using Germany as the country and Frankfort as the city.  Note that our time zone is set to Berlin because Frankfort isn't an option.  Because we haven't purchased a domain for this demo, we're using a fake email and domain.  The `KEY_NAME` must be server to match up with the rest of the tutorial code.  There are two remaining variables in the file and you can leave those as you find them.  When you're done press escape, then type : and wq to quit.
+Scroll down to the bottom of the file (or if you're in vim escape mode, simply type :$ go get down there) until you see the exports of the `KEY_COUNTRY` and so on.  Reconfigure them to match the country your server is in.  For our example, we are using Germany as the country and Frankfort as the city.  Note that our time zone is set to Berlin because Frankfort isn't an option.  Because we haven't purchased a domain for this demo, we're using a fake email and domain.  The `KEY_NAME` must be server to match up with the rest of the tutorial code.
 
 ```
 #export KEY_COUNTRY="DE"
@@ -77,3 +79,20 @@ Scroll down to the bottom of the file (or if you're in vim escape mode, simply t
 #export KEY_NAME="server"
 #export KEY_OU="Community"
 ```
+
+There are two remaining variables in the file and you can leave those as you find them.  When you're done press escape, then type : and wq to quit.
+
+Next we're going to build a Certificate Authority, a Key Server, and a Certificate Signing Request.  These will still generate self-singed certs, but that's fine for our purposes.  They will also give us our pem file and keys.  These should have been covered in class, but the first answer in this Server Fault thread (answer 1870) does a great job of explaining the various components used for [[SSL: https://serverfault.com/questions/9708/what-is-a-pem-file-and-how-does-it-differ-from-other-openssl-generated-key-file]]
+
+
+cd /etc/openvpn/easy-rsa
+source ./vars                 # Reading in all those vars we set up
+./clean-all
+./build-ca                    # Building a certificate authority to sign our certs
+./build-key-server server     # Building a key server
+./build-dh                    # Build certificate signing request & generate keys, certs, and pems
+cd /etc/openvpn/easy-rsa/keys
+cp dh2048.pem ca.crt server.crt server.key /etc/openvpn
+cd /etc/openvpn/easy-rsa      # Build your client keys and certs
+./build-key client
+cp /etc/openvpn/easy-rsa/openssl-1.0.0.cnf /etc/openvpn/easy-rsa/openssl.cnf
