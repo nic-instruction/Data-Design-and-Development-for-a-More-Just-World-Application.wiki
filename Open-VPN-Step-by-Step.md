@@ -1,7 +1,7 @@
 
 This is a guide to building and configuring an Open VPN Server using the code in this repository.  It is intended to be used with a sample teaching video.  
 
-So, if you're here after the teaching video, that's really exciting and I hope these documents take you through the process of building your Open VPN server quickly and painlessly!
+So, if you're here after the teaching sample, that's really exciting and I hope these documents take you through the process of building your Open VPN server quickly and painlessly!
 
 If you stumbled upon this repository and want to build and Open VPN server, that's great too!  Just make sure you read the notes below carefully as you will have missed some context covered in the teaching sample.
 
