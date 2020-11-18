@@ -6,7 +6,7 @@ So, if you're here after the teaching video, that's really exciting and I hope t
 If you stumbled upon this repository and want to build and Open VPN server, that's great too!  Just make sure you read the notes below carefully as you will have missed some context covered in the teaching sample.
 
 A couple of things to note:
-   * This tutorial assumes familiarity with vim.  For those not familiar: press i to insert and escape followed by :wq to write and quit.
+   * This tutorial assumes familiarity with vim and networking.  For those not familiar with vim: press i to insert. Press escape followed by :wq to write and quit.
    * This vpn server will not be fully functional until you point a domain associated with the appropriate country to it, though it will hide your traffic and convince large swaths of the internet that your traffic is coming from the country where that ip is located, Google will continue to think you are in the US as long as you are using an IP that resolves to their domain, instead of yours.
    * Though the code below will appear in chunks, only paste one line at a time into your console.  Wait for the command to complete before pasting the next line.
    * This tutorial assumes that you have built a virtual machine running in the region you wish your VPN server to operate in.  The example in the video is Germany, and the VPN server was built in europe-west-3c on Google Cloud as a result.
@@ -32,3 +32,36 @@ Next, we'll turn on the system firewall and install wget & openvpn.  Normally we
 systemctl enable firewalld
 yum install -y openvpn wget
 ```
+
+## Install Easy RSA & Configure Open VPN.
+
+Next, we're going to use `wget` to pull down the Easy RSA package from their website.  The `-O` flag tells `wget` to put the package in `/tmp/easyrsa ` instead of our current directory.  We'll unpack it with `tar` and put it in the Open VPN configuration directory.
+
+```
+wget -O /tmp/easyrsa https://github.com/OpenVPN/easy-rsa-old/archive/2.3.3.tar.gz
+cd /
+tar xfz /tmp/easyrsa
+sudo mkdir /etc/openvpn/easy-rsa
+sudo cp -rf easy-rsa-old-2.3.3/easy-rsa/2.0/* /etc/openvpn/easy-rsa 
+```
+
+We'll change ownership of the easy-rsa directory to nicolebade (instead of nicolebade use your username, it is the same as your gmail account username without the @gmail).  We'll wget an example `server.conf` file down from my repo, then generate a secret for tlsauth which will add an extra layer of protection, in addition to ssl, to our Open VPN server.  Last, we'll make a keys directory.
+
+```
+chown nicolebade /etc/openvpn/easy-rsa/  
+wget -O /etc/openvpn/server.conf https://raw.githubusercontent.com/nic-instruction/hello-nti-310/master/openvpn/complex-vpn/server.conf
+sudo openvpn --genkey --secret /etc/openvpn/myvpn.tlsauth
+mkdir /etc/openvpn/easy-rsa/keys
+```
+## Configure Easy RSA & Generate Certs, Keys, and Pems
+
+First, we'll install `bind-utils` which will give us the command `nslookup` to find our domain name from our IP address.
+```
+yum install bind-utils
+```
+
+Then, we're going to use the text editor `vim` to configure our Easy RSA `vars` file.  This will give the commands that follow a single source of information to create the SSL infrastructure we need to generate certs and sign them.
+
+```
+ vim /etc/openvpn/easy-rsa/vars
+``` 
