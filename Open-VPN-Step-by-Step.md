@@ -6,12 +6,12 @@ So, if you're here after the teaching video, that's really exciting and I hope t
 If you stumbled upon this repository and want to build and Open VPN server, that's great too!  Just make sure you read the notes below carefully as you will have missed some context covered in the teaching sample.
 
 A couple of things to note:
-   * This tutorial assumes familiarity with vim, networking, and SSL certs.  For those not familiar with vim: press i to insert. Press escape followed by :wq to write and quit.
-   * Make sure to open port 1194 udp on your Google cloud project firewall or the firewall of another hosting service you might be using.  This is the port the VPN server will use to communicate with its clients.
-   * This vpn server will not be fully functional until you point a domain associated with the appropriate country to it, though it will hide your traffic and convince large swaths of the internet that your traffic is coming from the country where that ip is located, Google will continue to think you are in the US as long as you are using an IP that resolves to their domain, instead of yours.
-   * Though the code below will appear in chunks, only paste one line at a time into your console.  Wait for the command to complete before pasting the next line.
    * This tutorial assumes that you have built a virtual machine running in the region you wish your VPN server to operate in.  The example in the video is Germany, and the VPN server was built in europe-west-3c on Google Cloud as a result.
    * Your virtual machine must have a static external IP address and be configured to enable IP forwarding before it is launched.  This is demonstrated in the video.
+   * Your Google Cloud firewall should be open on port 1194 udp. This is the port the VPN server will use to communicate with its clients.   
+   * This tutorial assumes familiarity with vim, networking, and SSL certs.  For those not familiar with vim: press i to insert. Press escape followed by :wq to write and quit.
+   * This vpn server will not be fully functional until you point a domain associated with the appropriate country to it, though it will hide your traffic and convince large swaths of the internet that your traffic is coming from the country where that ip is located, Google will continue to think you are in the US as long as you are using an IP that resolves to their domain, instead of yours.
+   * Though the code below will appear in chunks, only paste one line at a time into your console.  Wait for the command to complete before pasting the next line.
 
 
 ## Configure Date & Time, Install Wget and Open VPN Packages
