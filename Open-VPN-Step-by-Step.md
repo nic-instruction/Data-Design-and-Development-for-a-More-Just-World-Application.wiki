@@ -202,7 +202,7 @@ If you built your VPN server in Germany, many of the sites you visit should show
 
 I hope you've learned a bit about how VPN's work.  Consider how you might scale this design so that your client could connect to servers in different countries.  What about multiple nodes in the same country for redundancy?  Different countries have different laws about keeping VPN logs that could associate a client with VPN traffic.  How would you incorporate those laws into your design?
 
-Enjoy!
+Enjoy!  
 
-![XKCD 341 Leet: Part 1 (spelled 1337)](https://xkcd.com/341/)
-![](https://xkcd.com/341/)
+
+![XKCD 341 Leet: Part 1 (spelled 1337)](https://imgs.xkcd.com/comics/1337_part_1.png)
