@@ -46,10 +46,9 @@ mkdir /etc/openvpn/easy-rsa
 cp -rf easy-rsa-old-2.3.3/easy-rsa/2.0/* /etc/openvpn/easy-rsa 
 ```
 
-We'll change ownership of the easy-rsa directory to nicolebade (instead of nicolebade use your username, it is the same as your gmail account username without the @gmail).  We'll wget an example `server.conf` file down from my repo, then generate a secret for tlsauth which will add an extra layer of protection, in addition to ssl, to our Open VPN server.  Last, we'll make a keys directory.
+We'll `wget` an example `server.conf` file down from my repo, then generate a secret for tlsauth which will add an extra layer of protection, in addition to ssl, to our Open VPN server.  Last, we'll make a keys directory.
 
-```
-chown nicolebade /etc/openvpn/easy-rsa/  
+``` 
 wget -O /etc/openvpn/server.conf https://raw.githubusercontent.com/nic-instruction/hello-nti-310/master/openvpn/complex-vpn/server.conf
 openvpn --genkey --secret /etc/openvpn/myvpn.tlsauth
 mkdir /etc/openvpn/easy-rsa/keys
