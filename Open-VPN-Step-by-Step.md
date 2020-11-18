@@ -104,6 +104,8 @@ cd /etc/openvpn/easy-rsa
 cp /etc/openvpn/easy-rsa/openssl-1.0.0.cnf /etc/openvpn/easy-rsa/openssl.cnf
 ```
 
+## Configure the Firewall
+
 We will white list traffic from Open VPN and make our firewall do some 'Masquerading' for us.  This is similar to NAT'ing.  More info can be found here: [https://tldp.org/HOWTO/IP-Masquerade-HOWTO/ipmasq-background2.1.html](https://tldp.org/HOWTO/IP-Masquerade-HOWTO/ipmasq-background2.1.html).  Basically, we'll make all of the traffic from all of our users appear to be coming from the same machine.  
 
 The `SHARK` variable here just finds and stores the interface name our machine is using.  It looks very fancy, but test its progressive parts on the command line, as we've done before in class, to see how it breaks down.  It's just parsing the output of the `ip route` command.  In most cases the value of the `SHARK` variable will be `eth0`
