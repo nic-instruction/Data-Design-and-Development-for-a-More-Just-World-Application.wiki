@@ -15,9 +15,14 @@ A couple of things to note:
 
 ## Configure Date & Time, Install Wget and Open VPN Packages
 
-Begin by gaining superpowers by becoming root
+Become root.
 ```
 sudo su
 ```
 
+Set the time zone and country of your server, then check the configuration.  Note: our example server is in Germany
+```
+timedatectl set-timezone Germany/Berlin
+timedatectl
+```
 
