@@ -181,6 +181,8 @@ dhcp-option DNS 8.8.8.8
 
 Note that after ca, cert, key, and tls-crypt you can also provide a path to each of those files.  Bundling them all together with the client configuration means that we don't have to, though, because they're all in the same directory.
 
+## Downloading Client Files & Starting Your VPN Connection
+
 Finally, we're going to tar these up and download them to our client.
 
 ```
@@ -190,6 +192,8 @@ tar cvf client.tar client/
 If you're using a google cloud ssh session, click on the gear in the upper-right-hand corner and select "Download File".  A box will pop up asking for the path to the file.  Just type in `/tmp/client.tar` and your file should download to your client computer.  Double click on the file to decompress it, then double click on `client.ovpn`.  Tunnelblick or Open VPN should launch and you should connect to your VPN.  To test what IP your traffic is coming from, visit  [ https://www.whatsmyip.org/ ]( https://www.whatsmyip.org/ ).  If your IP address is the same as your VPN server's IP address, then you've done it!  Congratulations!
 
 If you built your VPN server in Germany, many of the sites you visit should show up in German.  Google will likely not think you're in Germany until the domain associated with your IP address is registered as a German domain.  Remember that registering a domain in a country you do not live in or own a business in is a crime in some countries.  Do some research before you go that route!
+
+## Conclusion
 
 I hope you've learned a bit about how VPN's work.  Consider how you might scale this design so that your client could connect to servers in different countries.  What about multiple nodes in the same country for redundancy?  Different countries have different laws about keeping VPN logs that could associate a client with VPN traffic.  How would you incorporate those laws into your design?
 
