@@ -6,7 +6,7 @@ So, if you're here after the teaching video, that's really exciting and I hope t
 If you stumbled upon this repository and want to build and Open VPN server, that's great too!  Just make sure you read the notes below carefully as you will have missed some context covered in the teaching sample.
 
 A couple of things to note:
-   * This tutorial assumes familiarity with vim and networking.  For those not familiar with vim: press i to insert. Press escape followed by :wq to write and quit.
+   * This tutorial assumes familiarity with vim, networking, and SSL certs.  For those not familiar with vim: press i to insert. Press escape followed by :wq to write and quit.
    * This vpn server will not be fully functional until you point a domain associated with the appropriate country to it, though it will hide your traffic and convince large swaths of the internet that your traffic is coming from the country where that ip is located, Google will continue to think you are in the US as long as you are using an IP that resolves to their domain, instead of yours.
    * Though the code below will appear in chunks, only paste one line at a time into your console.  Wait for the command to complete before pasting the next line.
    * This tutorial assumes that you have built a virtual machine running in the region you wish your VPN server to operate in.  The example in the video is Germany, and the VPN server was built in europe-west-3c on Google Cloud as a result.
@@ -94,7 +94,7 @@ source ./vars
 ./build-key-server server    
 ./build-dh
 ```
-Now that everything has been built we're going to put our server pem, ca cert, server cert and server key into the `openvpn` directory for the Open VPN server to use and generate a set of keys and certs for our client to use while authenticating to the Open VPN server.  Finally, we'll copy the generic openssl configuration file that ships with easy-rsa to `/etc/openvpn/easy-rsa/openssl.cnf`.
+Now that everything has been built we're going to put our server pem, ca cert, server cert and server key into the `openvpn` directory for the Open VPN server to use and generate a set of keys and certs for our client to use while authenticating to the Open VPN server.  We'll be back for those in a bit.  Finally, we'll copy the generic openssl configuration file that ships with easy-rsa to `/etc/openvpn/easy-rsa/openssl.cnf`.
 
 ```                 
 cd /etc/openvpn/easy-rsa/keys
@@ -102,4 +102,21 @@ cp dh2048.pem ca.crt server.crt server.key /etc/openvpn
 cd /etc/openvpn/easy-rsa     
 ./build-key client
 cp /etc/openvpn/easy-rsa/openssl-1.0.0.cnf /etc/openvpn/easy-rsa/openssl.cnf
+```
+
+We will whilst traffic from Open VPN and make our firewall do some 'Masquerading' for us.  This is similar to NAT'ing.  More info can be found here: [https://tldp.org/HOWTO/IP-Masquerade-HOWTO/ipmasq-background2.1.html](https://tldp.org/HOWTO/IP-Masquerade-HOWTO/ipmasq-background2.1.html).  Basically, we'll make all of the traffic from all of our users appear to be coming from the same machine.  
+
+The `SHARK` variable here just finds and stores the interface name our machine is using.  It looks very fancy, but test its progressive parts on the command line, as we've done before in class, to see how it breaks down.  It's just parsing the output of the `ip route` command.  In most cases the value of the `SHARK` variable will be `eth0`
+
+```
+firewall-cmd --get-active-zones
+firewall-cmd --zone=trusted --add-service openvpn
+firewall-cmd --zone=trusted --add-service openvpn --permanent
+firewall-cmd --list-services --zone=trusted
+firewall-cmd --add-masquerade
+firewall-cmd --permanent --add-masquerade
+firewall-cmd --query-masquerade
+SHARK=$(ip route get 8.8.8.8 | awk 'NR==1 {print $(NF-2)}')
+firewall-cmd --permanent --direct --passthrough ipv4 -t nat -A POSTROUTING -s 10.8.0.0/24 -o $SHARK -j MASQUERADE
+firewall-cmd --reload
 ```
