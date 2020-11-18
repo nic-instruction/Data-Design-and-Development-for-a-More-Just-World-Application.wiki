@@ -1,1 +1,1 @@
-[[Open VPN Tutorial from Teaching Video|nameofwikipage]]
+[[Open VPN Tutorial|Open-VPN-Step-by-Step]]
