@@ -12,6 +12,7 @@ A couple of things to note:
    * This tutorial assumes that you have built a virtual machine running in the region you wish your VPN server to operate in.  The example in the video is Germany, and the VPN server was built in europe-west-3c on Google Cloud as a result.
    * Your virtual machine must have a static external IP address and be configured to enable IP forwarding before it is launched.  This is demonstrated in the video.
 
+[[TOC]]
 
 ## Configure Date & Time, Install Wget and Open VPN Packages
 
