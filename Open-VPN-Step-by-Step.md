@@ -12,7 +12,6 @@ A couple of things to note:
    * This tutorial assumes that you have built a virtual machine running in the region you wish your VPN server to operate in.  The example in the video is Germany, and the VPN server was built in europe-west-3c on Google Cloud as a result.
    * Your virtual machine must have a static external IP address and be configured to enable IP forwarding before it is launched.  This is demonstrated in the video.
 
-__TOC__
 
 ## Configure Date & Time, Install Wget and Open VPN Packages
 
@@ -23,7 +22,13 @@ sudo su
 
 Set the time zone and country of your server, then check the configuration.  Note: our example server is in Germany
 ```
-timedatectl set-timezone Germany/Berlin
+timedatectl set-timezone Europe/Berlin
 timedatectl
 ```
 
+Next, we'll turn on the system firewall and install wget & openvpn.  Normally we would update as well, but updates hang on the current Google Centos 7 image, and this is just a demo, so we're not going to force it.
+
+```
+systemctl enable firewalld
+yum install -y openvpn wget
+```
