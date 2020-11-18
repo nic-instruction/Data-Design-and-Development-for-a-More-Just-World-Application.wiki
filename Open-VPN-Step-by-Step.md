@@ -82,7 +82,8 @@ Scroll down to the bottom of the file (or if you're in vim escape mode, simply t
 
 There are two remaining variables in the file and you can leave those as you find them.  When you're done press escape, then type : and wq to quit.
 
-Next we're going to build a Certificate Authority, a Key Server, and a Certificate Signing Request.  These will still generate self-singed certs, but that's fine for our purposes.  They will also give us our pem file and keys.  These should have been covered in class, but the first answer in this Server Fault thread (answer 1870) does a great job of explaining the various components used for [[SSL: https://serverfault.com/questions/9708/what-is-a-pem-file-and-how-does-it-differ-from-other-openssl-generated-key-file]]
+Next we're going to build a Certificate Authority, a Key Server, and a Certificate Signing Request.  These will still generate self-singed certs, but that's fine for our purposes.  They will also give us our pem file and keys.  These should have been covered in class, but the first answer in this Server Fault thread (answer 1870) does a great job of explaining the various components used for SSL: [https://serverfault.com/questions/9708/what-is-a-pem-file-and-how-does-it-differ-from-other-openssl-generated-key-file](https://serverfault.com/questions/9708/what-is-a-pem-file-and-how-does-it-differ-from-other-openssl-generated-key-file)
+
 
 
 cd /etc/openvpn/easy-rsa
