@@ -205,3 +205,4 @@ I hope you've learned a bit about how VPN's work.  Consider how you might scale 
 Enjoy!
 
 ![XKCD 341 Leet: Part 1 (spelled 1337)](https://xkcd.com/341/)
+![](https://xkcd.com/341/)
