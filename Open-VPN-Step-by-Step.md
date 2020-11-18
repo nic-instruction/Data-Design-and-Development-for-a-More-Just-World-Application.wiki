@@ -41,8 +41,8 @@ Next, we're going to use `wget` to pull down the Easy RSA package from their web
 wget -O /tmp/easyrsa https://github.com/OpenVPN/easy-rsa-old/archive/2.3.3.tar.gz
 cd /
 tar xfz /tmp/easyrsa
-sudo mkdir /etc/openvpn/easy-rsa
-sudo cp -rf easy-rsa-old-2.3.3/easy-rsa/2.0/* /etc/openvpn/easy-rsa 
+mkdir /etc/openvpn/easy-rsa
+cp -rf easy-rsa-old-2.3.3/easy-rsa/2.0/* /etc/openvpn/easy-rsa 
 ```
 
 We'll change ownership of the easy-rsa directory to nicolebade (instead of nicolebade use your username, it is the same as your gmail account username without the @gmail).  We'll wget an example `server.conf` file down from my repo, then generate a secret for tlsauth which will add an extra layer of protection, in addition to ssl, to our Open VPN server.  Last, we'll make a keys directory.
@@ -50,7 +50,7 @@ We'll change ownership of the easy-rsa directory to nicolebade (instead of nicol
 ```
 chown nicolebade /etc/openvpn/easy-rsa/  
 wget -O /etc/openvpn/server.conf https://raw.githubusercontent.com/nic-instruction/hello-nti-310/master/openvpn/complex-vpn/server.conf
-sudo openvpn --genkey --secret /etc/openvpn/myvpn.tlsauth
+openvpn --genkey --secret /etc/openvpn/myvpn.tlsauth
 mkdir /etc/openvpn/easy-rsa/keys
 ```
 ## Configure Easy RSA & Generate Certs, Keys, and Pems
@@ -65,3 +65,15 @@ Then, we're going to use the text editor `vim` to configure our Easy RSA `vars` 
 ```
  vim /etc/openvpn/easy-rsa/vars
 ``` 
+Scroll down to the bottom of the file (or if you're in vim escape mode, simply type :$ go get down there) until you see the exports of the `KEY_COUNTRY` and so on.  Reconfigure them to match the country your server is in.  For our example, we are using Germany as the country and Frankfort as the city.  Note that our time zone is set to Berlin because Frankfort isn't an option.  Because we haven't purchased a domain for this demo, we're using a fake email and domain.  The `KEY_NAME` must be server to match up with the rest of the tutorial code.  There are two remaining variables in the file and you can leave those as you find them.  When you're done press escape, then type : and wq to quit.
+
+```
+#export KEY_COUNTRY="DE"
+#export KEY_PROVINCE="Hesse"
+#export KEY_CITY="Frankfurt"
+#export KEY_ORG="MyOrg"
+#export KEY_EMAIL="me@email.com"
+#export KEY_CN=my.domain.here.com
+#export KEY_NAME="server"
+#export KEY_OU="Community"
+```
