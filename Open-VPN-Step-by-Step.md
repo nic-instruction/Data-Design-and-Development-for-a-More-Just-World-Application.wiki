@@ -120,3 +120,21 @@ SHARK=$(ip route get 8.8.8.8 | awk 'NR==1 {print $(NF-2)}')
 firewall-cmd --permanent --direct --passthrough ipv4 -t nat -A POSTROUTING -s 10.8.0.0/24 -o $SHARK -j MASQUERADE
 firewall-cmd --reload
 ```
+
+We've already configured the virtual machine for IP forwarding, but now we have to configure the operating system.  When we're done, we'll restart networking to apply the change.  Since Linux boxes are mostly configured through flat text files, it is enough to add the `ipforwarding` line to `sysctl.conf` and then restart networking, causing it to re-read the conf file and enable IP forwarding.  Remember that in an environment configured by text, command like `cat` and `echo` can be quite powerful.
+
+```
+echo "net.ipv4.ip_forward = 1" >> /etc/sysctl.conf                           
+systemctl restart network.service
+```
+
+Now for the moment of truth: we're going to enable, start, and examine the status of, our Open VPN server.  If something doesn't work, we'll use `journalctl` to look at the `systemd` logs.  It will usually be a configuration file error.  Reminder: to go to a particular line in a file using `vim` press escape, then : then the line number and press enter.
+
+```
+systemctl -f enable openvpn@server.service
+systemctl start openvpn@server.service
+systemctl status openvpn@server.service
+```
+We'll troubleshoot all problems as a class by using screen share.  Individual help is also available.
+
+Once the Open VPN Server is up and running, all we need to do is bundle up our client files, tar them together, and download them.  Make sure you have the Open VPN client (Windows: https://openvpn.net/client-connect-vpn-for-windows/ & Linux: 
