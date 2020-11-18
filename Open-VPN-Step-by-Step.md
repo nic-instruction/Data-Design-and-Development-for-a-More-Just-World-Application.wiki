@@ -3,7 +3,7 @@ This is a guide to building and configuring an Open VPN Server using the code in
 
 So, if you're here after the teaching video, that's really exciting and I hope these documents take you through the process of building your Open VPN server quickly and painlessly!
 
-If you stumbled upon this repository and want to build and Open VPN server, that's great too!  Just make sure you read the notes below carefully as you will be missing some context covered in the teaching sample.
+If you stumbled upon this repository and want to build and Open VPN server, that's great too!  Just make sure you read the notes below carefully as you will have missed some context covered in the teaching sample.
 
 A couple of things to note:
    * This tutorial assumes familiarity with vim.  For those not familiar: press i to insert and escape followed by :wq to write and quit.
