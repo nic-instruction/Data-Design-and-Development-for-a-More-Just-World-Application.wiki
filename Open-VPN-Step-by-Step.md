@@ -7,6 +7,7 @@ If you stumbled upon this repository and want to build and Open VPN server, that
 
 A couple of things to note:
    * This tutorial assumes familiarity with vim, networking, and SSL certs.  For those not familiar with vim: press i to insert. Press escape followed by :wq to write and quit.
+   * Make sure to open port 1194 udp on your project firewall.  This is the port the VPN server will use to communicate with its clients.
    * This vpn server will not be fully functional until you point a domain associated with the appropriate country to it, though it will hide your traffic and convince large swaths of the internet that your traffic is coming from the country where that ip is located, Google will continue to think you are in the US as long as you are using an IP that resolves to their domain, instead of yours.
    * Though the code below will appear in chunks, only paste one line at a time into your console.  Wait for the command to complete before pasting the next line.
    * This tutorial assumes that you have built a virtual machine running in the region you wish your VPN server to operate in.  The example in the video is Germany, and the VPN server was built in europe-west-3c on Google Cloud as a result.
@@ -137,4 +138,60 @@ systemctl status openvpn@server.service
 ```
 We'll troubleshoot all problems as a class by using screen share.  Individual help is also available.
 
-Once the Open VPN Server is up and running, all we need to do is bundle up our client files, tar them together, and download them.  Make sure you have the Open VPN client (Windows: https://openvpn.net/client-connect-vpn-for-windows/ & Linux: 
+## Preparing Client Files
+
+Once the Open VPN Server is up and running, all we need to do is move our client authentication files to the `/tmp` directory, download our client config, put our server IP in the client config, bundle up our client files, tar them together, and download them.  Make sure you have the Open VPN client (Windows: [https://openvpn.net/client-connect-vpn-for-windows/](https://openvpn.net/client-connect-vpn-for-windows/) & Linux: you'll want the OpenVPN 3 Linux Client (openvpn3) from [https://community.openvpn.net/openvpn/wiki/OpenVPN3Linux](https://community.openvpn.net/openvpn/wiki/OpenVPN3Linux).
+
+Let's start by moving all our client authentication files to the /tmp directory.  
+
+```
+mkdir /tmp/client
+cp /etc/openvpn/easy-rsa/keys/ca.crt /tmp/client
+cp /etc/openvpn/easy-rsa/keys/client.crt /tmp/client
+cp /etc/openvpn/easy-rsa/keys/client.key /tmp/client
+cp /etc/openvpn/myvpn.tlsauth /tmp/client
+cd /tmp
+```
+
+Now we've moved our certificate authority cert, client cert, client key and tlsauth to `/tmp/client`.  The last file we'll want to make sure is in there is the client Open VPN configuration file.  We'll need to modify that file to point towards your new VPN server or it won't work, so we'll use `vim` again to edit it.
+
+```
+wget -O /tmp/client/client.ovpn https://raw.githubusercontent.com/nic-instruction/hello-nti-310/master/openvpn/complex-vpn/client.conf
+vim /tmp/client/client.ovpn 
+```
+
+The only thing we have to change in this file is the ip address of the remote server: 35.232.239.197.  This will be replaced with your new VPN servers's IP address.  So, let's pretend that my new VPN server had an IP address of 1.1.1.1.  My client.ovpn file would look like this:
+
+```
+client
+tls-client
+ca ca.crt
+cert client.crt
+key client.key
+tls-crypt myvpn.tlsauth
+remote-cert-eku "TLS Web Server Authentication"
+proto udp
+remote 1.1.1.1 1194 udp
+dev tun
+topology subnet
+pull
+user nobody
+group nobody
+dhcp-option DNS 8.8.8.8
+```
+
+Note that after ca, cert, key, and tls-crypt you can also provide a path to each of those files.  Bundling them all together with the client configuration means that we don't have to, though, because they're all in the same directory.
+
+Finally, we're going to tar these up and download them to our client.
+
+```
+tar cvf client.tar client/
+```
+
+If you're using a google cloud ssh session, click on the gear in the upper-right-hand corner and select "Download File".  A box will pop up asking for the path to the file.  Just type in `/tmp/client.tar` and your file should download to your client computer.  Double click on the file to decompress it, then double click on `client.ovpn`.  Tunnelblick or Open VPN should launch and you should connect to your VPN.  To test what IP your traffic is coming from, visit  [ https://www.whatsmyip.org/ ]( https://www.whatsmyip.org/ ).  If your IP address is the same as your VPN server's IP address, then you've done it!  Congratulations!
+
+If you built your VPN server in Germany, many of the sites you visit should show up in German.  Google will likely not think you're in Germany until the domain associated with your IP address is registered as a German domain.  Remember that registering a domain in a country you do not live in or own a business in is a crime in some countries.  Do some research before you go that route!
+
+I hope you've learned a bit about how VPN's work.  Consider how you might scale this design so that your client could connect to servers in different countries.  What about multiple nodes in the same country for redundancy?  Different countries have different laws about keeping VPN logs that could associate a client with VPN traffic.  How would you incorporate those laws into your design?
+
+Happy browsing! 
