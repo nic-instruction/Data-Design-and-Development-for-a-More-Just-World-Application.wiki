@@ -15,6 +15,16 @@ A couple of things to note:
    * The commands for this tutorial are adapted from [https://www.digitalocean.com/community/tutorials/how-to-set-up-and-configure-an-openvpn-server-on-centos-7 ](https://www.digitalocean.com/community/tutorials/how-to-set-up-and-configure-an-openvpn-server-on-centos-7 ) which though it did not work 'out of the box' for our environment, is an excellent tutorial and the configuration changes I made were to the client code presented in the tutorial, commands not needed when using root instead of sudo, commands not needed when wget'ing configuration files down from my repository.
 
 
+- [Configure Date & Time, Install Wget and Open VPN Packages](#configure-date---time--install-wget-and-open-vpn-packages)
+- [Install Easy RSA & Configure Open VPN.](#install-easy-rsa---configure-open-vpn)
+- [Configure Easy RSA & Generate Certs, Keys, and Pems](#configure-easy-rsa---generate-certs--keys--and-pems)
+- [Configure the Firewall](#configure-the-firewall)
+- [Preparing Client Files](#preparing-client-files)
+- [Downloading Client Files & Starting Your VPN Connection](#downloading-client-files---starting-your-vpn-connection)
+- [Conclusion](#conclusion)
+
+
+
 ## Configure Date & Time, Install Wget and Open VPN Packages
 
 Become root.
