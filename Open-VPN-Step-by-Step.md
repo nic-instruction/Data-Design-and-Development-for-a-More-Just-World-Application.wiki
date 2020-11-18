@@ -82,18 +82,24 @@ Scroll down to the bottom of the file (or if you're in vim escape mode, simply t
 
 There are two remaining variables in the file and you can leave those as you find them.  When you're done press escape, then type : and wq to quit.
 
-Next we're going to build a Certificate Authority, a Key Server, and a Certificate Signing Request.  These will still generate self-singed certs, but that's fine for our purposes.  They will also give us our pem file and keys.  These should have been covered in class, but the first answer in this Server Fault thread (answer 1870) does a great job of explaining the various components used for SSL: [https://serverfault.com/questions/9708/what-is-a-pem-file-and-how-does-it-differ-from-other-openssl-generated-key-file](https://serverfault.com/questions/9708/what-is-a-pem-file-and-how-does-it-differ-from-other-openssl-generated-key-file)
+Next we're going to build a Certificate Authority, a Key Server, and a Certificate Signing Request.  These will still generate self-singed certs, but that's fine for our purposes.  They will also give us our pem file and keys.  These should have been covered in class, but the first answer in this Server Fault thread (answer 1870) does a great job of explaining the various components used for SSL: [https://serverfault.com/questions/9708/what-is-a-pem-file-and-how-does-it-differ-from-other-openssl-generated-key-file](https://serverfault.com/questions/9708/what-is-a-pem-file-and-how-does-it-differ-from-other-openssl-generated-key-file).
 
+Note, some of the build commands may take a while.  As long as they're still printing new output to your screen, you're on the right track.  If you need to stop the process, just remember to source vars and run `./clean-all` before you start again.
 
-
+```
 cd /etc/openvpn/easy-rsa
-source ./vars                 # Reading in all those vars we set up
+source ./vars                
 ./clean-all
-./build-ca                    # Building a certificate authority to sign our certs
-./build-key-server server     # Building a key server
-./build-dh                    # Build certificate signing request & generate keys, certs, and pems
+./build-ca                   
+./build-key-server server    
+./build-dh
+```
+Now that everything has been built we're going to put our server pem, ca cert, server cert and server key into the `openvpn` directory for the Open VPN server to use and generate a set of keys and certs for our client to use while authenticating to the Open VPN server.  Finally, we'll copy the generic openssl configuration file that ships with easy-rsa to `/etc/openvpn/easy-rsa/openssl.cnf`.
+
+```                 
 cd /etc/openvpn/easy-rsa/keys
 cp dh2048.pem ca.crt server.crt server.key /etc/openvpn
-cd /etc/openvpn/easy-rsa      # Build your client keys and certs
+cd /etc/openvpn/easy-rsa     
 ./build-key client
 cp /etc/openvpn/easy-rsa/openssl-1.0.0.cnf /etc/openvpn/easy-rsa/openssl.cnf
+```
