@@ -12,6 +12,7 @@ A couple of things to note:
    * This tutorial assumes familiarity with vim, networking, and SSL certs.  For those not familiar with vim: press i to insert. Press escape followed by :wq to write and quit.
    * This vpn server will not be fully functional until you point a domain associated with the appropriate country to it, though it will hide your traffic and convince large swaths of the internet that your traffic is coming from the country where that ip is located, Google will continue to think you are in the US as long as you are using an IP that resolves to their domain, instead of yours.
    * Though the code below will appear in chunks, only paste one line at a time into your console.  Wait for the command to complete before pasting the next line.
+   * The commands for this tutorial are adapted from [https://www.digitalocean.com/community/tutorials/how-to-set-up-and-configure-an-openvpn-server-on-centos-7 ](https://www.digitalocean.com/community/tutorials/how-to-set-up-and-configure-an-openvpn-server-on-centos-7 ) which did not work 'out of the box'.  It is an excellent tutorial and the configuration changes I made were to the client code presented in the tutorial, commands not needed when using root instead of sudo, commands not needed when wget'ing configuration files down from my repository.
 
 
 ## Configure Date & Time, Install Wget and Open VPN Packages
