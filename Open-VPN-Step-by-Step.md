@@ -60,12 +60,7 @@ mkdir /etc/openvpn/easy-rsa/keys
 
 The items generated here will be used to ensure an encrypted client connection to your VPN server.
 
-First, we'll install `bind-utils` which will give us the command `nslookup` to find our domain name from our IP address.
-```
-yum -y install bind-utils
-```
-
-Then, we're going to use the text editor `vim` to configure our Easy RSA `vars` file.  This will give the commands that follow a single source of information to create the SSL infrastructure we need to generate certs and sign them.
+First, we're going to use the text editor `vim` to configure our Easy RSA `vars` file.  This will give the commands that follow a single source of information to create the SSL infrastructure we need to generate certs and sign them.
 
 ```
  vim /etc/openvpn/easy-rsa/vars
@@ -89,6 +84,8 @@ Next we're going to build a Certificate Authority, a Key Server, and a Certifica
 
 Note, some of the build commands may take a while.  As long as they're still printing new output to your screen, you're on the right track.  If you need to stop the process, just remember to source vars and run `./clean-all` before you start again.
 
+Note, each of these commands will ask you questions. Just go with the defaults and press enter.  If it asks about signing a cert at the end say yes, though it won't matter much for our purposes if you say no.
+
 ```
 cd /etc/openvpn/easy-rsa
 source ./vars                
@@ -107,7 +104,7 @@ cd /etc/openvpn/easy-rsa
 cp /etc/openvpn/easy-rsa/openssl-1.0.0.cnf /etc/openvpn/easy-rsa/openssl.cnf
 ```
 
-## Configure the Firewall
+## Configure the Server Firewall
 
 We will white list traffic from Open VPN and make our firewall do some 'Masquerading' for us.  This is similar to NAT'ing.  More info can be found here: [https://tldp.org/HOWTO/IP-Masquerade-HOWTO/ipmasq-background2.1.html](https://tldp.org/HOWTO/IP-Masquerade-HOWTO/ipmasq-background2.1.html).  Basically, we'll make all of the traffic from all of our users appear to be coming from the same machine.  
 
