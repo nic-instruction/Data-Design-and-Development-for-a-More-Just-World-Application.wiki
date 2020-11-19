@@ -62,7 +62,7 @@ The items generated here will be used to ensure an encrypted client connection t
 
 First, we'll install `bind-utils` which will give us the command `nslookup` to find our domain name from our IP address.
 ```
-yum install bind-utils
+yum -y install bind-utils
 ```
 
 Then, we're going to use the text editor `vim` to configure our Easy RSA `vars` file.  This will give the commands that follow a single source of information to create the SSL infrastructure we need to generate certs and sign them.
