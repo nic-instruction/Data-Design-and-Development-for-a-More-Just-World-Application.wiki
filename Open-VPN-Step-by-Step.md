@@ -80,7 +80,7 @@ Scroll down to the bottom of the file (or if you're in vim escape mode, simply t
 
 There are two remaining variables in the file and you can leave those as you find them.  When you're done press escape, then type : and wq to quit.
 
-Next we're going to build a Certificate Authority, a Key Server, Certificate Signing Request, and Diffie Hellman parameters.  These will still generate self-singed certs, but that's fine for our purposes.  They will also give us our pem file and keys.  Diffing Hellman key exchange and SSL certs should have been covered in class.
+Next we're going to build a Certificate Authority, a Key Server, Certificate Signing Request, and Diffie Hellman parameters.  These will still generate self-singed certs, but that's fine for our purposes.  They will also give us our pem file and keys.  Diffie Hellman key exchange and SSL certs should have been covered in class.
 
 Note, some of the build commands may take a while.  As long as they're still printing new output to your screen, you're on the right track.  If you need to stop the process, just remember to source vars and run `./clean-all` before you start again.
 
