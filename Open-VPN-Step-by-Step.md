@@ -204,4 +204,4 @@ Enjoy!  And remember that if you are using a VPN for security purposes, there ar
 
 ![XKCD 341 Leet: Part 1 (spelled 1337)](https://imgs.xkcd.com/comics/1337_part_1.png)
 
-Munroe, Randall. Xkcd, Randall Munroe, xkcd.com/341/. 
+Munroe, Randall. Xkcd, Randall Munroe, http://xkcd.com/341/. 
