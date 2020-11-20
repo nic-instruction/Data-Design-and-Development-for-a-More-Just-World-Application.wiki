@@ -1,13 +1,13 @@
 
-This is a guide to building and configuring an Open VPN Server using the code in this repository.  It is intended to be used with a sample teaching video.  
+This is a guide to building and configuring an Open VPN Server using the code in this repository.  This is the code used to build the VPN server in my teaching sample.
 
 So, if you're here after the teaching sample, that's really exciting and I hope these documents take you through the process of building your Open VPN server quickly and painlessly!
 
 If you stumbled upon this repository and want to build and Open VPN server, that's great too!  Just make sure you read the notes below carefully as you will have missed some context covered in the teaching sample.
 
 A couple of things to note:
-   * This tutorial assumes that you have built a virtual machine running in the region you wish your VPN server to operate in.  The example in the video is Germany, and the VPN server was built in europe-west-3c on Google Cloud as a result.
-   * Your virtual machine must have a static external IP address and be configured to enable IP forwarding before it is launched.  This is demonstrated in the video.
+   * This tutorial assumes that you have built a virtual machine running in the region you wish your VPN server to operate in.  The example in the video connects to the Netherlands, and the VPN server was built in europe-west-4a on Google Cloud as a result.
+   * Your virtual machine must have a static external IP address and be configured to enable IP forwarding before it is launched.
    * Your Google Cloud firewall should be open on port 1194 udp. This is the port the VPN server will use to communicate with its clients.   
    * This tutorial assumes familiarity with vim, networking, and SSL certs.  For those not familiar with vim: press i to insert. Press escape followed by :wq to write and quit.
    * This vpn server will not be fully functional until you point a domain associated with the appropriate country to it, though it will hide your traffic and convince large swaths of the internet that your traffic is coming from the country where that ip is located, Google will continue to think you are in the US as long as you are using an IP that resolves to their domain, instead of yours.
@@ -24,9 +24,9 @@ Become root.
 sudo su
 ```
 
-Set the time zone and country of your server, then check the configuration.  Note: our example server is in Germany
+Set the time zone and country of your server, then check the configuration.  Note: our example server is in the Netherlands
 ```
-timedatectl set-timezone Europe/Berlin
+timedatectl set-timezone Europe/Amsterdam
 timedatectl
 ```
 
@@ -65,12 +65,12 @@ First, we're going to use the text editor `vim` to configure our Easy RSA `vars`
 ```
  vim /etc/openvpn/easy-rsa/vars
 ``` 
-Scroll down to the bottom of the file (or if you're in vim escape mode, simply type :$ go get down there) until you see the exports of the `KEY_COUNTRY` and so on.  Reconfigure them to match the country your server is in.  For our example, we are using Germany as the country and Frankfort as the city.  Note that our time zone is set to Berlin because Frankfort isn't an option.  Because we haven't purchased a domain for this demo, we're using a fake email and domain.  The `KEY_NAME` must be server to match up with the rest of the tutorial code.
+Scroll down to the bottom of the file (or if you're in vim escape mode, simply type :$ go get down there) until you see the exports of the `KEY_COUNTRY` and so on.  Reconfigure them to match the country your server is in.  For our example, we are using The Netherlands as the country and Amsterdam as the city.  Note that our time zone is set to Berlin because Frankfort isn't an option.  Because we haven't purchased a domain for this demo, we're using a fake email and domain.  The `KEY_NAME` must be server to match up with the rest of the tutorial code.
 
 ```
-#export KEY_COUNTRY="DE"
-#export KEY_PROVINCE="Hesse"
-#export KEY_CITY="Frankfurt"
+#export KEY_COUNTRY="NL"
+#export KEY_PROVINCE="North Holland"
+#export KEY_CITY="Amsterdam"
 #export KEY_ORG="MyOrg"
 #export KEY_EMAIL="me@email.com"
 #export KEY_CN=my.domain.here.com
@@ -193,11 +193,11 @@ tar cvf client.tar client/
 
 If you're using a google cloud ssh session, click on the gear in the upper-right-hand corner and select "Download File".  A box will pop up asking for the path to the file.  Just type in `/tmp/client.tar` and your file should download to your client computer.  Double click on the file to decompress it, then double click on `client.ovpn`.  Tunnelblick or Open VPN should launch and you should connect to your VPN.  To test what IP your traffic is coming from, visit  [ https://www.whatsmyip.org/ ]( https://www.whatsmyip.org/ ).  If your IP address is the same as your VPN server's IP address, then you've done it!  Congratulations!
 
-If you built your VPN server in Germany, many of the sites you visit should show up in German.  Google will likely not think you're in Germany until the domain associated with your IP address is registered as a German domain.  Remember that registering a domain in a country you do not live in or own a business in is a crime in some countries.  Do some research before you go that route!
+If you built your VPN server in the Netherlands, many of the sites you visit should show up in Dutch.  Google will likely not think you're in the Netherlands until the domain associated with your IP address is registered as a Dutch domain.  Remember that registering a domain in a country you do not live in or own a business in is a crime in some countries.  Do some research before you go that route!
 
 ## Conclusion
 
-I hope you've learned a bit about how VPN's work.  Consider how you might scale this design so that your client could connect to servers in different countries.  What about multiple nodes in the same country for redundancy?  Different countries have different laws about keeping VPN logs that could associate a client with VPN traffic.  How would you incorporate those laws into your design?
+I hope you've learned a bit about how VPN's work.  Consider how you might scale this design so that your VPN client could connect to servers in different countries.  What about multiple nodes in the same country for redundancy?  Different countries have different laws about keeping VPN logs that could associate a client with VPN traffic.  How would you incorporate those laws into your design?
 
 Enjoy!  And remember that there are things between you and your VPN that can be compromised.  Key stroke loggers are a thing too.
 
