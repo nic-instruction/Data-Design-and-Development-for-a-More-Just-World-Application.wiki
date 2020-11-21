@@ -65,12 +65,12 @@ First, we're going to use the text editor `vim` to configure our Easy RSA `vars`
 ```
  vim /etc/openvpn/easy-rsa/vars
 ``` 
-Scroll down to the bottom of the file (or if you're in vim escape mode, simply type :$ go get down there) until you see the exports of the `KEY_COUNTRY` and so on.  Reconfigure them to match the country your server is in.  For our example, we are using The Netherlands as the country and Amsterdam as the city.  Note that our time zone is set to Berlin because Frankfort isn't an option.  Because we haven't purchased a domain for this demo, we're using a fake email and domain.  The `KEY_NAME` must be server to match up with the rest of the tutorial code.
+Scroll down to the bottom of the file (or if you're in vim escape mode, simply type :$ go get down there) until you see the exports of the `KEY_COUNTRY` and so on.  Reconfigure them to match the country your server is in.  For our example, we are using The Netherlands as the country and Groningen as the city.  Note that our time zone is set to Amsterdam because Groningen isn't an option.  Note also that KEY_PROVINCE is set to Groningen because Groningen is the name of both the province and the city.  Because we haven't purchased a domain for this demo, we're using a fake email and domain.  The `KEY_NAME` must be server to match up with the rest of the tutorial code.
 
 ```
 #export KEY_COUNTRY="NL"
-#export KEY_PROVINCE="North Holland"
-#export KEY_CITY="Amsterdam"
+#export KEY_PROVINCE="Groningen"
+#export KEY_CITY="Groningen"
 #export KEY_ORG="MyOrg"
 #export KEY_EMAIL="me@email.com"
 #export KEY_CN=my.domain.here.com
